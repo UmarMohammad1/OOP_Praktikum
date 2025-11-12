@@ -1,7 +1,7 @@
 package business;
 
 public class Teesorte {
-	
+	//
     private int  identnummer;
     private String bezeichnung;
     private String kategorie;
