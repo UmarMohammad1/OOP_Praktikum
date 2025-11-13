@@ -18,7 +18,13 @@ public class TeeladenControl {
 
 	public void leseAusDatei(String typ) {
 		try {
-			this.teesorteModel.leseAusDatei(typ);
+			if(typ.trim().toLowerCase().equals("csv"))
+				this.teesorteModel.leseAusCsvDatei();
+			else if(typ.trim().toLowerCase().equals("txt"))
+				this.teesorteModel.leseAusTxtDatei();
+			else {
+				System.out.println("Typ unbekannt!");
+			}
 		} catch (IOException exc) {
 			teeladenView.zeigeFehlermeldungsfensterAn("IOException beim Lesen!");
 		} catch (Exception exc) {

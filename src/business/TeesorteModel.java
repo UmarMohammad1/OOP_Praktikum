@@ -6,6 +6,10 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
+import fileCreatorsMohammad.ConcreteCsvReaderCreatorMohammad;
+import fileCreatorsMohammad.ConcreteTxtReaderCreatorMohammad;
+import fileCreatorsMohammad.ReaderCreatorMohammad;
+import fileCreatorsMohammad.ReaderProductMohammad;
 import javafx.scene.control.Alert.AlertType;
 import ownUtil.MeldungsfensterAnzeiger;
 
@@ -19,12 +23,40 @@ public class TeesorteModel {
 	public void setTeesorte(Teesorte teesorte) {
 		this.teesorte = teesorte;
 	}
-
-	public void leseAusDatei(String typ) throws Exception {
-		BufferedReader ein = new BufferedReader(new FileReader("Teesorte.csv"));
-		String[] zeile = ein.readLine().split(";");
+	/*
+	public void leseTxtCsvDatei(String typ) throws Exception {
+		ReaderCreatorMohammad rc;
+		if(typ.trim().toLowerCase().equals("csv"))
+			rc = new ConcreteTxtReaderCreatorMohammad();
+		else
+			rc = new ConcreteCsvReaderCreatorMohammad();
+		
+		ReaderProductMohammad rp = rc.factoryMethod();
+		
+		String[] zeile = rc.leseAusDatei();
 		this.teesorte = new Teesorte(Integer.parseInt(zeile[0]), zeile[1], zeile[2], zeile[3], zeile[4].split("_"));
-		ein.close();
+		
+		rc.schliesseDatei();
+	}
+	*/
+	public void leseAusTxtDatei() throws Exception {
+		ReaderCreatorMohammad csvRC = new ConcreteTxtReaderCreatorMohammad();
+		ReaderProductMohammad csvR = csvRC.factoryMethod();
+		
+		String[] zeile = csvR.leseAusDatei();
+		this.teesorte = new Teesorte(Integer.parseInt(zeile[0]), zeile[1], zeile[2], zeile[3], zeile[4].split("_"));
+		
+		csvR.schliesseDatei();
+	}
+	
+	public void leseAusCsvDatei() throws Exception {
+		ReaderCreatorMohammad csvRC = new ConcreteCsvReaderCreatorMohammad();
+		ReaderProductMohammad csvR = csvRC.factoryMethod();
+		
+		String[] zeile = csvR.leseAusDatei();
+		this.teesorte = new Teesorte(Integer.parseInt(zeile[0]), zeile[1], zeile[2], zeile[3], zeile[4].split("_"));
+		
+		csvR.schliesseDatei();
 	}
 
 	public void schreibeTeesInCsvDatei() throws Exception {
