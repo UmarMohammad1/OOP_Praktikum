@@ -1,18 +1,18 @@
-package gui;
+package gui.guiTeeladen;
 
 import java.io.IOException;
 
 import business.Teesorte;
-import business.TeesorteModel;
+import business.TeesModel;
 import javafx.stage.Stage;
 
 public class TeeladenControl {
-	private TeesorteModel teesorteModel;
+	private TeesModel teesorteModel;
 	private TeeladenView teeladenView;
 
 	public TeeladenControl(Stage primaryStage) {
 		super();
-		this.teesorteModel = new TeesorteModel();
+		this.teesorteModel = TeesModel.getInstance();
 		this.teeladenView = new TeeladenView(teesorteModel, this, primaryStage);
 	}
 
@@ -50,6 +50,7 @@ public class TeeladenControl {
 					teeladenView.getTxtMitKoffein().getText(),
 					teeladenView.getTxtEnthalteneKraeuter().getText().split(";")));
 			teeladenView.zeigeInformationsfensterAn("Die Teesorte wurde aufgenommen!");
+			this.teesorteModel.notifyObservers();
 		} catch (Exception exc) {
 			teeladenView.zeigeFehlermeldungsfensterAn(exc.getMessage());
 		}

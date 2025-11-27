@@ -5,6 +5,7 @@ import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Vector;
 
 import fileCreatorsMohammad.ConcreteCsvReaderCreatorMohammad;
 import fileCreatorsMohammad.ConcreteTxtReaderCreatorMohammad;
@@ -12,10 +13,21 @@ import fileCreatorsMohammad.ReaderCreatorMohammad;
 import fileCreatorsMohammad.ReaderProductMohammad;
 import javafx.scene.control.Alert.AlertType;
 import ownUtil.MeldungsfensterAnzeiger;
-
-public class TeesorteModel {
+import ownUtil.Observable;
+import ownUtil.Observer;
+public class TeesModel implements Observable{
+	
 	private Teesorte teesorte;
-
+	private static TeesModel teesModel;
+	private Vector<Observer> observers = new Vector<Observer>();
+	private TeesModel() {};
+	public static TeesModel getInstance() {
+		if(teesModel == null) {
+			teesModel = new TeesModel();
+		}
+		return teesModel;
+	}
+	
 	public Teesorte getTeesorte() {
 		return teesorte;
 	}
@@ -47,6 +59,7 @@ public class TeesorteModel {
 		this.teesorte = new Teesorte(Integer.parseInt(zeile[0]), zeile[1], zeile[2], zeile[3], zeile[4].split("_"));
 		
 		csvR.schliesseDatei();
+		notifyObservers();
 	}
 	
 	public void leseAusCsvDatei() throws Exception {
@@ -57,11 +70,26 @@ public class TeesorteModel {
 		this.teesorte = new Teesorte(Integer.parseInt(zeile[0]), zeile[1], zeile[2], zeile[3], zeile[4].split("_"));
 		
 		csvR.schliesseDatei();
+		notifyObservers();
 	}
 
 	public void schreibeTeesInCsvDatei() throws Exception {
 		BufferedWriter aus = new BufferedWriter(new FileWriter("TeesortenAusgabe.csv", true));
 		aus.write(this.teesorte.gibTeesorteZurueck(';'));
 		aus.close();
+	}
+	@Override
+	public void addObserver(Observer obs) {
+		observers.addElement(obs);
+	}
+	@Override
+	public void removeObserver(Observer obs) {
+		observers.removeElement(obs);
+	}
+	@Override
+	public void notifyObservers() {
+		for(int i = 0; i < observers.size(); i++) {
+			observers.elementAt(i).update();
+		}
 	}
 }

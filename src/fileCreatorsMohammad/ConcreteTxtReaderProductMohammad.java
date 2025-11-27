@@ -8,7 +8,7 @@ import java.io.IOException;
 public class ConcreteTxtReaderProductMohammad extends ReaderProductMohammad {
 	BufferedReader ein;
 	public ConcreteTxtReaderProductMohammad() throws FileNotFoundException {
-		this.ein = new BufferedReader(new FileReader("Teesorte.csv"));
+		this.ein = new BufferedReader(new FileReader("Teesorte.txt"));
 	}
 	@Override
 	public String[] leseAusDatei() throws IOException {

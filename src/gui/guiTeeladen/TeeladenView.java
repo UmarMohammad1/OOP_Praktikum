@@ -1,6 +1,6 @@
-package gui;
+package gui.guiTeeladen;
 
-import business.TeesorteModel;
+import business.TeesModel;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.event.*;
@@ -10,15 +10,16 @@ import javafx.scene.layout.Pane;
 import javafx.scene.text.Font;
 import ownUtil.*;
 
-public class TeeladenView {
-	private TeesorteModel teesorteModel;
+public class TeeladenView implements Observer{
+	private TeesModel teesModel;
 	private TeeladenControl teeladenControl;
 
-	public TeeladenView(TeesorteModel teesorteModel, TeeladenControl teeladenControl, Stage primaryStage) {
+	public TeeladenView(TeesModel teesorteModel, TeeladenControl teeladenControl, Stage primaryStage) {
 		super();
-		this.teesorteModel = teesorteModel;
+		this.teesModel = teesorteModel;
+		this.teesModel.addObserver(this);
 		this.teeladenControl = teeladenControl;
-
+		
 		Scene scene = new Scene(this.pane, 700, 340);
 		primaryStage.setScene(scene);
 		primaryStage.setTitle("Verwaltung von Tees");
@@ -151,8 +152,8 @@ public class TeeladenView {
 	}
 
 	private void zeigeTeesorteAn() {
-		if (this.teesorteModel.getTeesorte() != null) {
-			txtAnzeige.setText(this.teesorteModel.getTeesorte().gibTeesorteZurueck(' '));
+		if (this.teesModel.getTeesorte() != null) {
+			txtAnzeige.setText(this.teesModel.getTeesorte().gibTeesorteZurueck(' '));
 		} else {
 			zeigeInformationsfensterAn("Bisher wurde keine Teesorte aufgenommen!");
 		}
@@ -204,6 +205,12 @@ public class TeeladenView {
 
 	public void setTxtEnthalteneKraeuter(TextField txtEnthalteneKraeuter) {
 		this.txtEnthalteneKraeuter = txtEnthalteneKraeuter;
+	}
+
+	@Override
+	public void update() {
+		zeigeTeesorteAn();
+		zeigeInformationsfensterAn("Achten Sie auf Anzeige-Fenster");
 	}
 
 }
