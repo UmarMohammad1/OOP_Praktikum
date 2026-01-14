@@ -18,10 +18,12 @@ import ownUtil.Observable;
 import ownUtil.Observer;
 public class TeesModel implements Observable{
 	
-	private Teesorte teesorte;
+	//private Teesorte teesorte;
+	private ArrayList<Teesorte> teesorte = new ArrayList<>();
 	private static TeesModel teesModel;
 	
 	private Vector<Observer> observers = new Vector<Observer>();
+	
 	
 	private TeesModel() {};
 	public static TeesModel getInstance() {
@@ -30,13 +32,12 @@ public class TeesModel implements Observable{
 		}
 		return teesModel;
 	}
-	
-	public Teesorte getTeesorte() {
-		return teesorte;
+	public void addTeesorte(Teesorte tee) {
+		this.teesorte.add(tee);
+		notifyObservers();
 	}
-
-	public void setTeesorte(Teesorte teesorte) {
-		this.teesorte = teesorte;
+	public ArrayList<Teesorte> getTeesorte(){
+		return this.teesorte;
 	}
 	
 	public void leseAusTxtDatei() throws Exception {
@@ -44,8 +45,8 @@ public class TeesModel implements Observable{
 		ReaderProductMohammad csvR = csvRC.factoryMethod();
 		
 		String[] zeile = csvR.leseAusDatei();
-		this.teesorte = new Teesorte(Integer.parseInt(zeile[0]), zeile[1], zeile[2], zeile[3], zeile[4].split("_"));
-		//teesorte.add..
+		this.teesorte.add( new Teesorte(Integer.parseInt(zeile[0]), zeile[1], zeile[2], zeile[3], zeile[4].split("_")));
+		
 		csvR.schliesseDatei();
 		notifyObservers();
 	}
@@ -55,15 +56,17 @@ public class TeesModel implements Observable{
 		ReaderProductMohammad csvR = csvRC.factoryMethod();
 		
 		String[] zeile = csvR.leseAusDatei();
-		this.teesorte = new Teesorte(Integer.parseInt(zeile[0]), zeile[1], zeile[2], zeile[3], zeile[4].split("_"));
-		//teesorte.add..
+		this.teesorte.add( new Teesorte(Integer.parseInt(zeile[0]), zeile[1], zeile[2], zeile[3], zeile[4].split("_")));
+		
 		csvR.schliesseDatei();
 		notifyObservers();
 	}
 
 	public void schreibeTeesInCsvDatei() throws Exception {
 		BufferedWriter aus = new BufferedWriter(new FileWriter("TeesortenAusgabe.csv", true));
-		aus.write(this.teesorte.gibTeesorteZurueck(';'));
+		for(Teesorte tee : teesorte) {
+			aus.write(tee.gibTeesorteZurueck(';'));
+		}
 		aus.close();
 	}
 	@Override

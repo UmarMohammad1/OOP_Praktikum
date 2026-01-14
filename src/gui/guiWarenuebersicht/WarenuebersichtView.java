@@ -1,6 +1,7 @@
 package gui.guiWarenuebersicht;
    
 import business.TeesModel;
+import business.Teesorte;
 import javafx.event.*;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -32,7 +33,7 @@ private TeesModel teesModel;
     		this.warenuebersichtControl 
  			= warenuebersichtControl;
  		this.teesModel = teesModel;
- 		this.teesModel.addObserver(this); //Observer hinzufügen
+ 		this.teesModel.addObserver(this); //Observer hinzufï¿½gen
  		this.initKomponenten();
 		this.initListener();
     	}
@@ -69,10 +70,12 @@ private TeesModel teesModel;
         }
        
         public void zeigeTeesAn(){
-        		if(teesModel.getTeesorte() != null){
-        			txtAnzeigeTees.setText(
-        				teesModel.getTeesorte()
-     				.gibTeesorteZurueck(' '));
+        		if(teesModel.getTeesorte().size() > 0){
+        			StringBuffer text = new StringBuffer();
+        			for (Teesorte teesorte1 : this.teesModel.getTeesorte()) {
+        				text.append(teesorte1.gibTeesorteZurueck(' '));
+        			}
+        			this.txtAnzeigeTees.setText(text.toString());
         		}
         		else{
         			zeigeInformationsfensterAn(

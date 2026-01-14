@@ -10,6 +10,11 @@ public class Teesorte {
     
     public Teesorte(int identnummer, String bezeichnung, String kategorie,
        	String mitKoffein, String[] enthalteneKraeuter){
+    	if(enthalteneKraeuter == null) {
+    		throw new IllegalArgumentException("Ungultiges Wert für enthaltene Kraeter");
+    	}
+    	
+    	
     	this.identnummer = identnummer;
       	this.bezeichnung = bezeichnung;
        	this.kategorie = kategorie;

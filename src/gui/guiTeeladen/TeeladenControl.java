@@ -14,6 +14,7 @@ public class TeeladenControl {
 		super();
 		this.teesorteModel = TeesModel.getInstance();
 		this.teeladenView = new TeeladenView(teesorteModel, this, primaryStage);
+		
 	}
 
 	public void leseAusDatei(String typ) {
@@ -45,7 +46,7 @@ public class TeeladenControl {
 
 	public void nehmeTeeAuf() {
 		try {
-			this.teesorteModel.setTeesorte(new Teesorte(Integer.parseInt(teeladenView.getTxtIdentnummer().getText()),
+			this.teesorteModel.addTeesorte(new Teesorte(Integer.parseInt(teeladenView.getTxtIdentnummer().getText()),
 					teeladenView.getTxtBezeichnung().getText(), teeladenView.getTxtKategorie().getText(),
 					teeladenView.getTxtMitKoffein().getText(),
 					teeladenView.getTxtEnthalteneKraeuter().getText().split(";")));

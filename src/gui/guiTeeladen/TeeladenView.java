@@ -1,6 +1,7 @@
 package gui.guiTeeladen;
 
 import business.TeesModel;
+import business.Teesorte;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.event.*;
@@ -143,17 +144,25 @@ public class TeeladenView implements Observer{
 				teeladenControl.leseAusDatei("txt");
 			}
 		});
+		/*
 		mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
 			@Override
 			public void handle(ActionEvent e) {
 				teeladenControl.schreibeTeesInCsvDatei();
 			}
-		});
+		}); 
+		*/
+		mnItmCsvExport.setOnAction( e -> teeladenControl.schreibeTeesInCsvDatei());
 	}
 
 	private void zeigeTeesorteAn() {
-		if (this.teesModel.getTeesorte() != null) {
-			txtAnzeige.setText(this.teesModel.getTeesorte().gibTeesorteZurueck(' '));
+		if (this.teesModel.getTeesorte().size() > 0) {
+			StringBuffer text = new StringBuffer();
+			for(Teesorte tee : this.teesModel.getTeesorte()) {
+				text.append(tee.gibTeesorteZurueck(' '));
+			}
+			this.txtAnzeige.setText(text.toString());
+			
 		} else {
 			zeigeInformationsfensterAn("Bisher wurde keine Teesorte aufgenommen!");
 		}
