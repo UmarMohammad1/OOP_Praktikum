@@ -1,0 +1,38 @@
+package business;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.function.BooleanSupplier;
+
+import org.junit.jupiter.api.Test;
+
+class test {
+	// 319,Gr�ne Minze, ja, Gr�ner Tee, Pfefferminze
+
+//	@Test
+//	void test() {
+//		fail("Not yet implemented");
+//	}
+
+	@Test
+	void test1() {
+		Teesorte teesorte = new Teesorte(319, "Gruene Minze", "ja", "Gruener Tee", new String[] { "Pfefferminze" });
+		BooleanSupplier bs = (() -> teesorte.getIdentnummer() == 319);
+		assertTrue(bs);
+
+	}
+
+	@Test
+	void test2() {
+		Throwable exc = assertThrows(IllegalArgumentException.class,
+				() -> new Teesorte(319, "Gruene Minze", "ja", "Gruener Tee", null));
+
+	}
+
+}
+
+
+in Teesorte:
+if (enthalteneKraeuter == null) {
+			throw new IllegalArgumentException();
+		}
